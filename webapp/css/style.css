@@ -1,0 +1,10 @@
+/* Enter your custom styles here */
+.ObjectStatusClass{
+    font-size: x-large;
+}
+.errorText{
+    color: red;
+}
+.CreationStatusClass {
+    font-weight: bold;
+}

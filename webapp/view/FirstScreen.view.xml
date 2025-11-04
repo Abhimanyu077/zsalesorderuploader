@@ -1,0 +1,238 @@
+<mvc:View
+    controllerName="zsalesorderuploader.controller.FirstScreen"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout" xmlns:Tab="sap.ui.table" xmlns:tnt="sap.tnt"
+    height="100%">
+    <f:DynamicPage id="idDynamicPage" stickySubheaderProvider="idIconTabBar"  class="sapUiNoContentPadding" preserveHeaderStateOnScroll="false" headerPinned="true" 
+        toggleHeaderOnTitleClick="{/titleClickable}">
+        <f:title>
+            <f:DynamicPageTitle id="_IDGenDynamicPageTitle"  >
+                <f:heading>
+                    <Title id="_IDGenTitle"  text="Sales Order Import Template" wrapping="true"/>
+                </f:heading>
+                <f:actions>
+                    <Button type="Emphasized" id="idDownloadButton" text="Download" press="onDownloadButtonPress" icon="sap-icon://excel-attachment" />
+                    <Button type="Emphasized" id="idUploadButton" text="Upload" press="onUploadButtonPress" icon="sap-icon://excel-attachment" />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <!-- DynamicPage Header -->
+        <f:header>
+            <f:DynamicPageHeader id="_IDGenDynamicPageHeader1" pinnable="true">
+                <FlexBox id="_IDGenFlexBox" wrap="Wrap" fitContainer="true" >
+                    <Avatar imageFitType="Contain" class="sapUiSmallMarginEnd" id="idAvatar" displaySize="L" />
+                    <layout:VerticalLayout id="_IDGenVerticalLayout" class="sapUiSmallMarginBeginEnd">
+                        <layout:HorizontalLayout id="_IDGenHorizontalLayout" >
+                            <Text id="_IDGenText" text="Imported By "/>
+                            <Text id="idImportedByText" />
+                        </layout:HorizontalLayout>
+                        <layout:HorizontalLayout id="_IDGenHorizontalLayout1" >
+                            <Text id="_IDGenText1" text="Imported On "/>
+                            <Text id="idImportedOnText"/>
+                        </layout:HorizontalLayout>
+                    </layout:VerticalLayout>
+                    <layout:VerticalLayout id="_IDGenVerticalLayout1" class="sapUiSmallMarginBeginEnd">
+                        <Text id="_IDGenText2" text="Created"/>
+                        <ObjectStatus id="idCreatedObjectStatus" class="ObjectStatusClass" />
+                    </layout:VerticalLayout>
+                    <layout:VerticalLayout id="_IDGenVerticalLayout2" class="sapUiSmallMarginBeginEnd">
+                        <Text id="_IDGenText3" text="Failed"/>
+                        <ObjectStatus id="idFailedObjectStatus" class="ObjectStatusClass" />
+                    </layout:VerticalLayout>
+                    <layout:VerticalLayout id="_IDGenVerticalLayout3" class="sapUiSmallMarginBeginEnd">
+                        <Text id="_IDGenText4" text="Processing Status"/>
+                        <ObjectStatus id="idProcessingStatusObjectStatus" class="ObjectStatusClass" />
+                    </layout:VerticalLayout>
+                    <layout:VerticalLayout visible="false" id="_IDGenVerticalLayout4" width="300%" class="sapUiLargeMarginBeginEnd">
+                        <Text id="_IDGenText921" text=""/>
+                        <ProgressIndicator id="pi-with-animation" class="sapUiSmallMarginBottom" percentValue="50%" displayValue="50%" showValue="true" state="Success" displayOnly="true"/>
+                    </layout:VerticalLayout>
+                </FlexBox>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <IconTabBar id="idIconTabBar" class="sapUiResponsiveContentPadding">
+                <items>
+                    <IconTabFilter id="idSalesOrderIconTabFilter" text="Sales Order">
+                        <Tab:Table id="idFirstTable" rows="{oDataModel>/aFirstTableData}" >
+                            <Tab:extension>
+                                <OverflowToolbar id="idFirstTablesOverflowToolbar"  style="Clear">
+                                    <ToolbarSpacer id="idFirstTablesToolbarSpacer" />
+                                    <!--<Button id="idUploadButton" icon="sap-icon://excel-attachment" text="Upload" tooltip="Upload Table records" press="onUploadButtonPress"/> -->
+                                    <Button type="Emphasized" id="idAddButton" icon="sap-icon://add" text="Add" tooltip="Add Table records" press="onAddButtonPress"/>
+                                    <Button type="Emphasized" id="idDeleteButton" icon="sap-icon://delete" text="Delete" tooltip="Delete First Table" press="onDeleteButtonPress" />
+                                    <Button type="Success" id="idCreateButton" icon="sap-icon://save" text="Create" tooltip="Create Table records" press="onCreateButtonPress"/>
+                                </OverflowToolbar>
+                            </Tab:extension>
+                            <Tab:noData>
+                                <IllustratedMessage id="idFirstTablesIllustratedMessage" title="No Data Found!!" enableFormattedText="true" description="Add data to the table using the Add button above" />
+                            </Tab:noData>                    
+                            <Tab:columns>
+                                <Tab:Column width="12rem"  id="idTab_SerialNumber_Column" >
+                                    <!-- <Label id="idSerialNumberLabel" text="Serial Number" /> -->
+                                    <tnt:InfoLabel colorScheme="1" id="idSerialNumberInfoLabel" text="Serial Number" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idSerialNumberInput" liveChange="onSerialNumberInputLiveChange" valueState="{oDataModel>SerialNumber_ValueState}" maxLength="10" value="{oDataModel>SerialNumber}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column width="12rem"  id="idOrderTypeColumn">
+                                    <tnt:InfoLabel colorScheme="1" id="idOrderTypeInfoLabel" text="Order Type" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idOrderTypeInput" liveChange="onOrderTypeInputLiveChange" valueState="{oDataModel>OrderType_ValueState}" maxLength="4" value="{oDataModel>OrderType}">
+                                        </Input>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column width="12rem"  id="idSalesOrderDateColumn">
+                                    <tnt:InfoLabel colorScheme="1" id="idSalesOrderDateInfoLabel" text="Sales Order Date" />
+                                    <Tab:template>
+                                        <DatePicker change="onSalesOrderDateDatePickerChange" editable="{oDataModel>AllFieldEditable}" displayFormat="dd-MM-yyyy" valueFormat="yyyy-MM-dd" id="idSalesOrderDateDatePicker" valueState="{oDataModel>SalesOrderDate_ValueState}"  value="{oDataModel>SalesOrderDate}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column width="12rem"  id="idSalesOrgColumn">
+                                <tnt:InfoLabel colorScheme="1" id="idSalesOrgInfoLabel" text="Sales org." />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idSalesOrgInput" liveChange="onSalesOrgInputLiveChange" maxLength="4" valueState="{oDataModel>SalesOrg_ValueState}" value="{oDataModel>SalesOrg}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column width="12rem"  id="idPlantColumn">
+                                <tnt:InfoLabel colorScheme="1" id="idPlantInfoLabel" text="Plant" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idPlantInput" liveChange="onPlantInputLiveChange" maxLength="4" valueState="{oDataModel>Plant_ValueState}" value="{oDataModel>Plant}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column width="12rem"  id="idDistributionChannelColumn">
+                                <tnt:InfoLabel colorScheme="1" id="idDistributionChannelInfoLabel" text="Distribution Channel" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idDistributionChannelInput" liveChange="onDistributionChannelInputLiveChange" valueState="{oDataModel>DistributionChannel_ValueState}" maxLength="2" value="{oDataModel>DistributionChannel}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idDivisionColumn" width="12rem" >
+                                <tnt:InfoLabel colorScheme="1" id="idDivisionInfoLabel" text="Division" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idDivisionInput" maxLength="2" liveChange="onDivisionInputLiveChange" valueState="{oDataModel>Division_ValueState}" value="{oDataModel>Division}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idSoldtoPartyCodeColumn" width="12rem" >
+                                <tnt:InfoLabel colorScheme="1" id="idSoldToPartyCodeInfoLabel" text="Sold to Party Code" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idSoldtoPartyCodeInput" liveChange="onSoldtoPartyCodeInputLiveChange" valueState="{oDataModel>SoldtoPartyCode_ValueState}" maxLength="10" value="{oDataModel>SoldtoPartyCode}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idShiptoPartyColumn" width="12rem" >
+                                <tnt:InfoLabel colorScheme="1" id="idShipToPartyInfoLabel" text="Ship to Party" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idShiptoPartyInput" liveChange="onShiptoPartyInputLiveChange" valueState="{oDataModel>ShiptoParty_ValueState}" maxLength="10" value="{oDataModel>ShiptoParty}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idCustomerPONumberColumn" width="12rem" >
+                                <tnt:InfoLabel colorScheme="1" id="idCustomerPONumberInfoLabel" text="Customer PO Number" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idCustomerPONumberInput" maxLength="35" liveChange="onCustomerPONumberInputLiveChange" valueState="{oDataModel>CustomerPONumber_ValueState}" value="{oDataModel>CustomerPONumber}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idRequestedDeliveryDateColumn" width="12rem" >
+                                <tnt:InfoLabel colorScheme="1" id="idRequestedDeliveryDateInfoLabel" text="Requested Delivery Date" />
+                                    <Tab:template>
+                                        <DatePicker editable="{oDataModel>AllFieldEditable}" id="idRequestedDeliveryDateDatePicker" displayFormat="dd-MM-yyyy" valueFormat="yyyy-MM-dd" value="{oDataModel>RequestedDeliveryDate}" />
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idPurchaseOrderDateColumn" width="12rem" >
+                                <tnt:InfoLabel colorScheme="1" id="idPurchaseOrderDateInfoLabel" text="Purchase Order Date" />
+                                    <Tab:template>
+                                        <DatePicker editable="{oDataModel>AllFieldEditable}" id="idPurchaseOrderDateDatePicker" displayFormat="dd-MM-yyyy" valueFormat="yyyy-MM-dd" change="onPurchaseOrderDateDatePickerLiveChange" valueState="{oDataModel>PurchaseOrderDate_ValueState}" value="{oDataModel>PurchaseOrderDate}" />
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idSalesOrderItemTextColumn" width="12rem" >
+                                <tnt:InfoLabel colorScheme="4" id="idSalesOrderItemTextInfoLabel" text="Customer Material Description" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idSalesOrderItemTextInput" value="{oDataModel>SalesOrderItemText}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idMaterialByCustomerColumn" width="12rem" >
+                                <tnt:InfoLabel colorScheme="4" id="idMaterialByCustomerInfoLabel" text="Customer Material Number" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idMaterialByCustomerInput" value="{oDataModel>MaterialByCustomer}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idItemNumberColumn" width="12rem" >
+                                <tnt:InfoLabel colorScheme="4" id="idItemNumberInfoLabel" text="Item Number" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idItemNumberInput" maxLength="6" liveChange="onItemNumberInputLiveChange" valueState="{oDataModel>ItemNumber_ValueState}" value="{oDataModel>ItemNumber}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idMaterialCodeColumn" width="12rem" >
+                                <tnt:InfoLabel colorScheme="4" id="idMaterialCodeInfoLabel" text="Material Code" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idMaterialCodeInput" maxLength="18" liveChange="onMaterialCodeInputLiveChange" valueState="{oDataModel>MaterialCode_ValueState}" value="{oDataModel>MaterialCode}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idOrderQuantityColumn" width="12rem" >
+                                <tnt:InfoLabel colorScheme="4" id="idOrderQuantityInfoLabel" text="Order Quantity" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idOrderQuantityInput" maxLength="10" liveChange="onOrderQuantityInputLiveChange" valueState="{oDataModel>OrderQuantity_ValueState}" value="{oDataModel>OrderQuantity}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idYY1_Rev2_SDIColumn" width="12rem" >
+                                <tnt:InfoLabel colorScheme="4" id="idYY1_Rev2_SDIInfoLabel" text="Rev." />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idYY1_Rev2_SDIInput" maxLength="10" value="{oDataModel>YY1_Rev2_SDI}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idBasicPriceColumn" width="12rem" >
+                                <tnt:InfoLabel colorScheme="4" id="idBasicPriceInfoLabel" text="Basic Price" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idBasicPriceInput" maxLength="10" value="{oDataModel>BasicPrice}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                                <Tab:Column id="idBasicPriceConditionTypeColumn" width="15rem" >
+                                <tnt:InfoLabel colorScheme="4" id="idBasicPriceConditionTypeInfoLabel" text="Basic Price(Condition Type)" />
+                                    <Tab:template>
+                                        <Input editable="{oDataModel>AllFieldEditable}" id="idBasicPriceConditionTypeInput" maxLength="10" liveChange="onBasicPriceConditionTypeInputLiveChange" value="{oDataModel>BasicPriceConditionType}"/>
+                                    </Tab:template>
+                                </Tab:Column>
+                            </Tab:columns>
+                        </Tab:Table>
+                    </IconTabFilter>
+                    <IconTabFilter id="idResponseMessageIconTabFilter" text="Response Message">
+                        <Table id="idASecondTableDataTable" mode="MultiSelect" sticky="ColumnHeaders,HeaderToolbar" growing="true" items="{ path: 'oDataModel>/aSecondTableData'}" class="sapFDynamicPageAlignContent" width="auto">
+                            <headerToolbar>
+                                <OverflowToolbar id="_IDGenOverflowToolbar">
+                                    <Button visible="false" type="Emphasized" id="idButton" press="onButtonPress" />
+                                    <ToolbarSpacer id="_IDGenToolbarSpacer"/>
+                                </OverflowToolbar>
+                            </headerToolbar>
+                            <columns>
+                                <Column id="_IDGenColumn" width="40%">
+                                    <Text id="_IDGenText5" text="Serial Number" />
+                                </Column>
+                                <Column id="_IDGenColumn1" width="40%">
+                                    <Text id="_IDGenText6" text="Sales order No" />
+                                </Column>
+                                <Column id="_IDGenColumn2" width="40%">
+                                    <Text id="_IDGenText7" text="Creation Status" />
+                                </Column>
+                                <Column id="_IDGenColumn3" width="100%">
+                                    <Text id="_IDGenText8" text="Error Message" />
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem id="_IDGenColumnListItem"  vAlign="Middle">
+                                    <cells>
+                                        <ObjectIdentifier id="_IDGenObjectIdentifier" text="{oDataModel>SNO}" />
+                                        <!-- <ObjectIdentifier id="_IDGenObjectIdentifier1" text="{oDataModel>SALESORDER}" /> -->
+                                        <ObjectIdentifier id="_IDGenObjectIdentifier1" title="{oDataModel>SALESORDER}"  titleActive = "true" titlePress="callVA03Tile" />
+
+                                        <ObjectStatus id="_IDGenObjectStatus" class="CreationStatusClass" text="{oDataModel>CreationStatus}" state="{path: 'oDataModel>CreationStatus',formatter: '.formatAvailableToObjectState'}"/>
+                                        <Text id="_IDGenText9" class="errorText" text="{oDataModel>ERROR}" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

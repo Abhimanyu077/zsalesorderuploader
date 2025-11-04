@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: zsalesorderuploader
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: my421265
+          url: https://my421265.s4hana.cloud.sap
+        app:
+          name: ZSO_UPLOADER_3
+          package: ZSALES_ORDER_UPLOADER
+          transport: P6VK901815
+        exclude:
+          - /test/
